@@ -34,11 +34,11 @@ export const Reports = () => {
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Reports & Parking Analytics</h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Data-driven insights into campus parking utilization, facility capacity trends, enforcement violations, and visitor traffic.
+            Data-driven insights into campus parking utilization, facility capacity trends, space reservations, and visitor traffic.
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 text-xs font-semibold text-slate-700 shadow-xs">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          <div className="flex items-center gap-1 bg-white border border-slate-200 rounded-xl p-1 text-xs font-semibold text-slate-700 shadow-xs overflow-x-auto max-w-full">
             {['Today', '7 Days', '30 Days', 'Custom'].map((range) => (
               <button
                 key={range}
@@ -167,23 +167,23 @@ export const Reports = () => {
           </div>
         </div>
 
-        {/* CHART 4: VIOLATIONS BY TYPE */}
+        {/* CHART 4: RESERVATIONS BY FACILITY */}
         <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Violations by Category</h3>
-              <p className="text-[11px] text-slate-500">Distribution of campus parking citations issued</p>
+              <h3 className="text-sm font-bold text-slate-900">Reservations by Facility</h3>
+              <p className="text-[11px] text-slate-500">Distribution of advance parking bookings across zones</p>
             </div>
-            <span className="text-[10px] font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">Enforcement Data</span>
+            <span className="text-[10px] font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded">Booking Data</span>
           </div>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={analyticsData.violationsByType} layout="vertical">
+              <BarChart data={analyticsData.reservationsByFacility} layout="vertical">
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                 <XAxis type="number" stroke="#94a3b8" fontSize={11} />
-                <YAxis dataKey="type" type="category" stroke="#94a3b8" fontSize={10} width={130} />
+                <YAxis dataKey="facility" type="category" stroke="#94a3b8" fontSize={10} width={130} />
                 <Tooltip contentStyle={{ backgroundColor: '#0f172a', borderColor: '#1e293b', borderRadius: '12px', color: '#fff', fontSize: '12px' }} />
-                <Bar dataKey="count" fill="#e11d48" radius={[0, 6, 6, 0]} name="Citations" />
+                <Bar dataKey="count" fill="#0d9488" radius={[0, 6, 6, 0]} name="Bookings" />
               </BarChart>
             </ResponsiveContainer>
           </div>

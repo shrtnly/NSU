@@ -10,23 +10,23 @@ export const Dashboard = () => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* PAGE HEADER */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-6 rounded-2xl shadow-md border border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-4 sm:p-6 rounded-2xl border border-slate-800/80 shadow-xs">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight">Campus Parking Overview</h1>
-            <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-lg sm:text-2xl font-extrabold tracking-tight">Campus Parking Overview</h1>
+            <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full flex items-center gap-1.5 shrink-0">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               System Operational
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
-            Monitor parking operations, capacity, permits, reservations and violations across NVU campus.
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+            Monitor parking operations, capacity, permits, and reservations across NVU campus.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="flex items-center gap-2 bg-slate-800/80 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-200 border border-slate-700/60">
-            <Calendar className="w-4 h-4 text-blue-400" />
+        <div className="flex items-center gap-3 shrink-0 self-start sm:self-auto">
+          <div className="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-semibold text-slate-200 border border-slate-700/60">
+            <Calendar className="w-3.5 h-3.5 text-blue-400" />
             <span>August 9, 2026</span>
           </div>
         </div>

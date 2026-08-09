@@ -46,12 +46,6 @@ export const Availability = () => {
           {/* Subtle Grid overlay */}
           <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1.5px,transparent_1.5px)] [background-size:24px_24px]" />
 
-          {/* Central NVU Landmark */}
-          <div className="absolute top-[38%] left-[45%] w-32 h-16 -translate-x-1/2 -translate-y-1/2 bg-slate-900 border-2 border-blue-500/40 rounded-xl flex flex-col items-center justify-center text-white shadow-xl z-0">
-            <span className="text-xs font-extrabold text-blue-300">NVU MAIN QUAD</span>
-            <span className="text-[10px] text-slate-400">Academic Buildings</span>
-          </div>
-
           {/* Interactive Zone Overlay Cards */}
           {zones.map((z) => {
             const fac = facilities.find(f => f.code === z.code) || facilities[0];
@@ -59,29 +53,29 @@ export const Availability = () => {
             const numRate = parseFloat(rate);
 
             const zoneTheme = numRate > 85
-              ? 'border-rose-500 bg-rose-950/70 text-rose-100 shadow-rose-950/50'
+              ? 'border-rose-500 bg-rose-950/70 text-rose-100'
               : numRate >= 70
-              ? 'border-amber-500 bg-amber-950/70 text-amber-100 shadow-amber-950/50'
-              : 'border-emerald-500 bg-emerald-950/70 text-emerald-100 shadow-emerald-950/50';
+              ? 'border-amber-500 bg-amber-950/70 text-amber-100'
+              : 'border-emerald-500 bg-emerald-950/70 text-emerald-100';
 
             return (
               <div
                 key={z.code}
                 onClick={() => setSelectedZone(fac)}
                 style={{ top: z.top, left: z.left, width: z.width, height: z.height }}
-                className={`absolute border-2 rounded-2xl p-3 cursor-pointer transition-all duration-300 hover:scale-105 hover:z-20 backdrop-blur-md flex flex-col justify-between shadow-lg ${zoneTheme}`}
+                className={`absolute border-2 rounded-xl sm:rounded-2xl p-2 sm:p-3 cursor-pointer transition-all duration-300 hover:scale-105 hover:z-20 backdrop-blur-md flex flex-col justify-between shadow-lg ${zoneTheme}`}
               >
-                <div className="flex items-center justify-between text-xs font-black">
+                <div className="flex items-center justify-between text-[10px] sm:text-xs font-black">
                   <span>{z.code}</span>
-                  <span className="px-2 py-0.5 rounded bg-black/60 font-bold">{rate}% Occupied</span>
+                  <span className="px-1.5 py-0.5 rounded bg-black/60 font-bold text-[9px] sm:text-[10px]">{rate}%</span>
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-extrabold truncate">{fac.name}</h4>
-                  <p className="text-[10px] text-slate-300 font-semibold">{fac.available} available / {fac.capacity} total</p>
+                  <h4 className="text-[11px] sm:text-sm font-extrabold truncate">{fac.name}</h4>
+                  <p className="text-[9px] sm:text-[10px] text-slate-300 font-semibold">{fac.available} avail / {fac.capacity}</p>
                 </div>
-                <div className="flex items-center justify-between text-[10px] font-bold">
-                  <span className="opacity-80">{fac.type} Zone</span>
-                  <span className="underline hover:text-white">Select →</span>
+                <div className="flex items-center justify-between text-[9px] sm:text-[10px] font-bold">
+                  <span className="opacity-80 truncate">{fac.type}</span>
+                  <span className="underline hover:text-white shrink-0">Select →</span>
                 </div>
               </div>
             );

@@ -44,34 +44,34 @@ export const ServiceAccess = () => {
       </div>
 
       {/* KPI CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Authorized Service Clearance</span>
-            <div className="text-2xl font-extrabold text-emerald-600 mt-1">{authorizedCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Authorized Clearance</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-0.5 sm:mt-1">{authorizedCount}</div>
           </div>
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100">
-            <ShieldCheck className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100 shrink-0">
+            <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Expired Clearances</span>
-            <div className="text-2xl font-extrabold text-amber-600 mt-1">{expiredCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Expired Clearances</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-amber-600 mt-0.5 sm:mt-1">{expiredCount}</div>
           </div>
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl border border-amber-100">
-            <Truck className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-amber-50 text-amber-600 rounded-xl border border-amber-100 shrink-0">
+            <Truck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between col-span-2 sm:col-span-1">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Revoked Passes</span>
-            <div className="text-2xl font-extrabold text-rose-600 mt-1">{revokedCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Revoked Passes</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-rose-600 mt-0.5 sm:mt-1">{revokedCount}</div>
           </div>
-          <div className="p-3 bg-rose-50 text-rose-600 rounded-xl border border-rose-100">
-            <AlertTriangle className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-rose-50 text-rose-600 rounded-xl border border-rose-100 shrink-0">
+            <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
       </div>
@@ -119,20 +119,20 @@ export const ServiceAccess = () => {
 
       {/* TABLE */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-600">
+        <div className="overflow-x-auto custom-scrollbar">
+          <table className="w-full min-w-[800px] text-left text-xs text-slate-600">
             <thead className="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200">
               <tr>
-                <th className="py-3.5 px-4">Vehicle ID</th>
-                <th className="py-3.5 px-4">Company Name</th>
-                <th className="py-3.5 px-4">Driver Name</th>
-                <th className="py-3.5 px-4">Vehicle Number</th>
-                <th className="py-3.5 px-4">Category</th>
-                <th className="py-3.5 px-4">Access Type / Purpose</th>
-                <th className="py-3.5 px-4">Authorized Zone</th>
-                <th className="py-3.5 px-4">Validity Period</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4 text-right">Actions</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Vehicle ID</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Company Name</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Driver Name</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Vehicle Number</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Category</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Access Type / Purpose</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Authorized Zone</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Validity Period</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Status</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-medium">
@@ -145,34 +145,34 @@ export const ServiceAccess = () => {
               ) : (
                 filteredService.map((svc) => (
                   <tr key={svc.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{svc.id}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{svc.company}</td>
-                    <td className="py-3.5 px-4 text-slate-700">{svc.driver}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{svc.vehicleNumber}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{svc.id}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{svc.company}</td>
+                    <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap">{svc.driver}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{svc.vehicleNumber}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
                         {svc.category}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600">{svc.accessType}</td>
-                    <td className="py-3.5 px-4 font-semibold text-slate-800">{svc.authorizedZone}</td>
-                    <td className="py-3.5 px-4 text-slate-500">{svc.validFrom} to {svc.validUntil}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">{svc.accessType}</td>
+                    <td className="py-3.5 px-4 font-semibold text-slate-800 whitespace-nowrap">{svc.authorizedZone}</td>
+                    <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">{svc.validFrom} to {svc.validUntil}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <StatusBadge status={svc.status} />
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-1.5">
                         {svc.status === 'Authorized' ? (
                           <button
                             onClick={() => updateServiceStatus(svc.id, 'Revoked')}
-                            className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[11px]"
+                            className="px-2.5 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[11px] active:scale-95"
                           >
                             Revoke Access
                           </button>
                         ) : (
                           <button
                             onClick={() => updateServiceStatus(svc.id, 'Authorized')}
-                            className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded text-[11px]"
+                            className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded text-[11px] active:scale-95"
                           >
                             Grant Access
                           </button>

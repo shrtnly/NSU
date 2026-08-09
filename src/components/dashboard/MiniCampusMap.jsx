@@ -40,11 +40,6 @@ export const MiniCampusMap = () => {
         <div className="relative mt-4 w-full h-64 bg-slate-900 rounded-xl overflow-hidden border border-slate-800 p-4 shadow-inner">
           {/* Grid lines background */}
           <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]" />
-          
-          {/* Main University Building Centerpiece */}
-          <div className="absolute top-[38%] left-[45%] w-24 h-12 -translate-x-1/2 -translate-y-1/2 bg-slate-800 border border-slate-700 rounded-lg flex items-center justify-center text-[10px] font-bold text-slate-300 shadow-md">
-            NVU Quad
-          </div>
 
           {/* Zones */}
           {zones.map(z => {
@@ -58,7 +53,7 @@ export const MiniCampusMap = () => {
                 key={z.code}
                 onClick={() => navigate('/availability')}
                 style={{ top: z.top, left: z.left, width: z.width, height: z.height }}
-                className={`absolute border-2 rounded-xl p-2 cursor-pointer transition-all duration-200 hover:scale-105 hover:z-10 backdrop-blur-xs flex flex-col justify-between ${
+                className={`absolute border-2 rounded-lg sm:rounded-xl p-1.5 sm:p-2 cursor-pointer transition-all duration-200 hover:scale-105 hover:z-10 backdrop-blur-xs flex flex-col justify-between ${
                   isFull
                     ? 'border-rose-500 bg-rose-950/40 text-rose-200'
                     : isLimited
@@ -66,12 +61,12 @@ export const MiniCampusMap = () => {
                     : 'border-emerald-500 bg-emerald-950/40 text-emerald-200'
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] font-extrabold">
+                <div className="flex items-center justify-between text-[9px] sm:text-[10px] font-extrabold">
                   <span>{z.code}</span>
-                  <span className="px-1.5 py-0.2 rounded bg-black/40 text-[9px]">{rate}%</span>
+                  <span className="px-1 py-0.2 rounded bg-black/40 text-[8px] sm:text-[9px]">{rate}%</span>
                 </div>
-                <div className="text-[11px] font-bold truncate leading-tight">{z.label}</div>
-                <div className="text-[10px] font-semibold opacity-90">{fac.available} free</div>
+                <div className="text-[9px] sm:text-[11px] font-bold truncate leading-tight">{z.label}</div>
+                <div className="text-[8px] sm:text-[10px] font-semibold opacity-90 truncate">{fac.available} free</div>
               </div>
             );
           })}

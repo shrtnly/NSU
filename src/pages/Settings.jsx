@@ -150,16 +150,6 @@ export const Settings = () => {
                       className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 outline-none"
                     />
                   </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">Violation Grace Period (Minutes)</label>
-                    <input
-                      type="number"
-                      value={settings.violationGracePeriod}
-                      onChange={(e) => setSettings({ ...settings, violationGracePeriod: e.target.value })}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 outline-none"
-                    />
-                  </div>
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
@@ -205,7 +195,7 @@ export const Settings = () => {
                 <div className="flex items-center justify-between py-2 border-b border-slate-100">
                   <div>
                     <h4 className="text-xs font-bold text-slate-900">Email Alerts to Parking Security</h4>
-                    <p className="text-[11px] text-slate-500">Dispatch immediate emails for critical fire lane violations.</p>
+                    <p className="text-[11px] text-slate-500">Dispatch immediate emails for critical system events and capacity alerts.</p>
                   </div>
                   <input
                     type="checkbox"
@@ -238,14 +228,14 @@ export const Settings = () => {
                   <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
                       <span className="font-bold text-slate-900">Parking Administrator</span>
-                      <p className="text-[10px] text-slate-500">Full system access: permits, violations, pricing, settings.</p>
+                      <p className="text-[10px] text-slate-500">Full system access: permits, reservations, pricing, settings.</p>
                     </div>
                     <span className="px-2 py-0.5 bg-blue-100 text-blue-700 font-bold rounded text-[10px]">Full Access</span>
                   </div>
                   <div className="p-3 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-between">
                     <div>
                       <span className="font-bold text-slate-900">Campus Security Officer</span>
-                      <p className="text-[10px] text-slate-500">Log violations, issue guest passes, check vehicle plates.</p>
+                      <p className="text-[10px] text-slate-500">Issue guest passes, verify gate clearance, check vehicle plates.</p>
                     </div>
                     <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 font-bold rounded text-[10px]">Enforcement</span>
                   </div>

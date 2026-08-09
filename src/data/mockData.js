@@ -166,8 +166,9 @@ export const initialServiceAccess = [
 
 export const initialUsers = [
   { id: "USR-001", name: "Alex Morgan", email: "a.morgan@nvu.edu", userType: "Administrator", department: "Administration / IT Services", permit: "PRM-ADM-001", status: "Active", lastActivity: "2 minutes ago" },
-  { id: "USR-002", name: "Sarah Johnson", email: "s.johnson@nvu.edu", userType: "Student", department: "Computer Science", permit: "PRM-2026-001", status: "Active", lastActivity: "15 minutes ago" },
-  { id: "USR-003", name: "Dr. Emily Carter", email: "e.carter@nvu.edu", userType: "Faculty", department: "Business Administration", permit: "PRM-2026-002", status: "Active", lastActivity: "1 hour ago" },
+  { id: "USR-002", name: "David Ross", email: "d.ross@nvu.edu", userType: "Auditor (Read-Only)", department: "External Compliance & Audit", permit: "N/A (Auditor)", status: "Active", lastActivity: "Just now" },
+  { id: "USR-003", name: "Sarah Jenkins", email: "s.jenkins@nvu.edu", userType: "Student", department: "Student Council & Senate", permit: "PRM-2026-088", status: "Active", lastActivity: "5 minutes ago" },
+  { id: "USR-004", name: "Dr. Emily Carter", email: "e.carter@nvu.edu", userType: "Faculty", department: "Business Administration", permit: "PRM-2026-002", status: "Active", lastActivity: "1 hour ago" },
   { id: "USR-004", name: "Marcus Vance", email: "m.vance@nvu.edu", userType: "Staff", department: "Engineering", permit: "PRM-2026-003", status: "Active", lastActivity: "3 hours ago" },
   { id: "USR-005", name: "David Chen", email: "d.chen@nvu.edu", userType: "Student", department: "Law", permit: "PRM-2026-004", status: "Active", lastActivity: "Yesterday" },
   { id: "USR-006", name: "Prof. Robert Thorne", email: "r.thorne@nvu.edu", userType: "Faculty", department: "Marketing", permit: "PRM-2026-005", status: "Active", lastActivity: "4 hours ago" },
@@ -236,13 +237,13 @@ export const analyticsData = {
     { name: "Visitors", value: 310, color: "#d97706" },
     { name: "Service & Contractors", value: 124, color: "#e11d48" }
   ],
-  violationsByType: [
-    { type: "Unauthorized Parking", count: 42 },
-    { type: "Expired Permit", count: 35 },
-    { type: "Wrong Zone", count: 28 },
-    { type: "Blocking Access", count: 18 },
-    { type: "Reserved Space", count: 14 },
-    { type: "Fire Lane", count: 8 }
+  reservationsByFacility: [
+    { facility: "Student Lot A", count: 48 },
+    { facility: "Faculty Lot B", count: 32 },
+    { facility: "North Garage", count: 28 },
+    { facility: "South Garage", count: 22 },
+    { facility: "Visitor Lot C", count: 18 },
+    { facility: "Service Zone", count: 8 }
   ],
   dailyVisitorVolume: [
     { time: "07:00 AM", count: 12 },

@@ -12,7 +12,6 @@ import { Facilities } from './pages/Facilities';
 import { Availability } from './pages/Availability';
 import { Permits } from './pages/Permits';
 import { Reservations } from './pages/Reservations';
-import { Violations } from './pages/Violations';
 import { Visitors } from './pages/Visitors';
 import { ServiceAccess } from './pages/ServiceAccess';
 import { Users } from './pages/Users';
@@ -43,7 +42,6 @@ export default function App() {
                     <Route path="availability" element={<Availability />} />
                     <Route path="permits" element={<Permits />} />
                     <Route path="reservations" element={<Reservations />} />
-                    <Route path="violations" element={<Violations />} />
                     <Route path="visitors" element={<Visitors />} />
                     <Route path="service-access" element={<ServiceAccess />} />
                     <Route path="users" element={<Users />} />

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useParking } from '../context/ParkingContext';
+import { NvuLogo } from '../components/common/NvuLogo';
 import { Lock, Mail, User, Shield, ArrowRight, Eye, EyeOff, CheckCircle2, Building2, Sparkles } from 'lucide-react';
 
 export const Login = () => {
@@ -80,10 +81,10 @@ export const Login = () => {
     }
   };
 
-  const demoLoginAs = (demoEmail, demoName) => {
+  const demoLoginAs = (demoEmail, demoName, demoRole) => {
     setEmail(demoEmail);
     setPassword('password123');
-    login(demoEmail, 'password123');
+    login(demoEmail, 'password123', demoRole);
     navigate(redirectPath);
   };
 
@@ -97,13 +98,11 @@ export const Login = () => {
         
         {/* BRANDING LOGO & TITLE */}
         <div className="text-center space-y-2">
-          <Link to="/" className="inline-flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-black text-white text-2xl tracking-wider shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform">
-              NVU
-            </div>
+          <Link to="/" className="inline-flex items-center justify-center">
+            <NvuLogo className="w-14 h-14" />
           </Link>
-          <h1 className="text-2xl font-black tracking-tight text-white">North Valley University</h1>
-          <p className="text-xs text-slate-400">Campus Parking Management System (CPMS)</p>
+          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white hidden sm:block">North Valley University</h1>
+          <p className="text-xs text-slate-400 hidden sm:block">Campus Parking Management System (CPMS)</p>
         </div>
 
         {/* AUTH CARD */}
@@ -182,7 +181,7 @@ export const Login = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 mt-2"
               >
                 <span>Sign In to CPMS</span>
                 <ArrowRight className="w-4 h-4" />
@@ -267,7 +266,7 @@ export const Login = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-600/30 transition-all flex items-center justify-center gap-2 mt-2"
+                className="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center gap-2 mt-2"
               >
                 <span>Complete Registration</span>
                 <ArrowRight className="w-4 h-4" />
@@ -276,24 +275,56 @@ export const Login = () => {
           )}
 
           {/* DEMO QUICK ACCESS PRESETS */}
-          <div className="pt-4 border-t border-slate-800/80 space-y-2">
-            <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider block text-center">
-              Quick One-Click Demo Logins
-            </span>
+          <div className="pt-4 border-t border-slate-800/80 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                Quick One-Click Demo Logins
+              </span>
+              <span className="text-[10px] text-slate-500 font-medium">Select role preset</span>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
-                onClick={() => demoLoginAs('alex.morgan@nsu.edu', 'Alex Morgan')}
-                className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors"
+                type="button"
+                onClick={() => demoLoginAs('alex.morgan@nsu.edu', 'Alex Morgan', 'Parking Administrator')}
+                className="p-2.5 bg-slate-950 hover:bg-slate-800/90 border border-blue-500/30 hover:border-blue-500/60 rounded-xl text-left transition-all group"
               >
-                <span className="block text-xs font-bold text-blue-400">Alex Morgan</span>
-                <span className="block text-[10px] text-slate-400">Parking Administrator</span>
+                <div className="flex items-center justify-between">
+                  <span className="block text-xs font-bold text-blue-400 group-hover:text-blue-300">Alex Morgan</span>
+                  <span className="px-1.5 py-0.5 text-[9px] font-extrabold bg-blue-500/20 text-blue-300 rounded border border-blue-500/30">Full Admin</span>
+                </div>
               </button>
+
               <button
-                onClick={() => demoLoginAs('s.jenkins@nsu.edu', 'Sarah Jenkins')}
-                className="p-2 bg-slate-950 hover:bg-slate-800 border border-slate-800 rounded-xl text-left transition-colors"
+                type="button"
+                onClick={() => demoLoginAs('d.ross@nvu.edu', 'David Ross', 'Auditor (Read-Only)')}
+                className="p-2.5 bg-slate-950 hover:bg-slate-800/90 border border-amber-500/30 hover:border-amber-500/60 rounded-xl text-left transition-all group"
               >
-                <span className="block text-xs font-bold text-emerald-400">Sarah Jenkins</span>
-                <span className="block text-[10px] text-slate-400">Student Representative</span>
+                <div className="flex items-center justify-between">
+                  <span className="block text-xs font-bold text-amber-400 group-hover:text-amber-300">David Ross</span>
+                  <span className="px-1.5 py-0.5 text-[9px] font-extrabold bg-amber-500/20 text-amber-300 rounded border border-amber-500/30">Read-Only</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => demoLoginAs('s.jenkins@nvu.edu', 'Sarah Jenkins', 'Student Representative')}
+                className="p-2.5 bg-slate-950 hover:bg-slate-800/90 border border-emerald-500/30 hover:border-emerald-500/60 rounded-xl text-left transition-all group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="block text-xs font-bold text-emerald-400 group-hover:text-emerald-300">Sarah Jenkins</span>
+                  <span className="px-1.5 py-0.5 text-[9px] font-extrabold bg-emerald-500/20 text-emerald-300 rounded border border-emerald-500/30">Student</span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => demoLoginAs('e.carter@nvu.edu', 'Dr. Emily Carter', 'Faculty Member')}
+                className="p-2.5 bg-slate-950 hover:bg-slate-800/90 border border-purple-500/30 hover:border-purple-500/60 rounded-xl text-left transition-all group"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="block text-xs font-bold text-purple-400 group-hover:text-purple-300">Dr. Emily Carter</span>
+                  <span className="px-1.5 py-0.5 text-[9px] font-extrabold bg-purple-500/20 text-purple-300 rounded border border-purple-500/30">Faculty</span>
+                </div>
               </button>
             </div>
           </div>

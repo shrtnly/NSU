@@ -46,44 +46,44 @@ export const Reservations = () => {
       </div>
 
       {/* STATS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Confirmed Reservations</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{confirmedCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Confirmed</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{confirmedCount}</div>
           </div>
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100">
-            <CheckCircle2 className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100 shrink-0">
+            <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Pending Approval</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{pendingCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Pending</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{pendingCount}</div>
           </div>
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl border border-amber-100">
-            <Clock className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-amber-50 text-amber-600 rounded-xl border border-amber-100 shrink-0">
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Completed Today</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{completedCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Completed</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{completedCount}</div>
           </div>
-          <div className="p-3 bg-blue-50 text-blue-600 rounded-xl border border-blue-100">
-            <CalendarDays className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-blue-50 text-blue-600 rounded-xl border border-blue-100 shrink-0">
+            <CalendarDays className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Cancelled</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{cancelledCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Cancelled</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{cancelledCount}</div>
           </div>
-          <div className="p-3 bg-slate-100 text-slate-600 rounded-xl border border-slate-200">
-            <XCircle className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-slate-100 text-slate-600 rounded-xl border border-slate-200 shrink-0">
+            <XCircle className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
       </div>
@@ -101,7 +101,7 @@ export const Reservations = () => {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scrollbar">
           <div className="min-w-[700px]">
             <div className="grid grid-cols-11 text-xs font-bold text-slate-600 border-b border-slate-200 pb-2 text-center">
               <div className="text-left font-bold text-slate-900">Facility</div>
@@ -178,19 +178,19 @@ export const Reservations = () => {
 
       {/* TABLE */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-600">
+        <div className="overflow-x-auto custom-scrollbar">
+          <table className="w-full min-w-[780px] text-left text-xs text-slate-600">
             <thead className="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200">
               <tr>
-                <th className="py-3.5 px-4">Reservation ID</th>
-                <th className="py-3.5 px-4">User</th>
-                <th className="py-3.5 px-4">Type</th>
-                <th className="py-3.5 px-4">Facility / Spot</th>
-                <th className="py-3.5 px-4">Date</th>
-                <th className="py-3.5 px-4">Time Window</th>
-                <th className="py-3.5 px-4">Vehicle</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4 text-right">Actions</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Reservation ID</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">User</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Type</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Facility / Spot</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Date</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Time Window</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Vehicle</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Status</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-medium">
@@ -203,25 +203,25 @@ export const Reservations = () => {
               ) : (
                 filteredReservations.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{r.id}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{r.user}</td>
-                    <td className="py-3.5 px-4 text-slate-700">{r.userType}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{r.id}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{r.user}</td>
+                    <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap">{r.userType}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="font-bold text-slate-900">{r.facility}</div>
                       <div className="text-[10px] text-blue-600 font-semibold">Spot Code: {r.spotCode}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600">{r.date}</td>
-                    <td className="py-3.5 px-4 text-slate-700 font-medium">{r.startTime} - {r.endTime}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{r.vehicleNumber}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">{r.date}</td>
+                    <td className="py-3.5 px-4 text-slate-700 font-medium whitespace-nowrap">{r.startTime} - {r.endTime}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{r.vehicleNumber}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <StatusBadge status={r.status} />
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-1.5">
                         {r.status === 'Confirmed' && (
                           <button
                             onClick={() => updateReservationStatus(r.id, 'Cancelled')}
-                            className="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[11px]"
+                            className="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold rounded text-[11px] active:scale-95"
                           >
                             Cancel
                           </button>
@@ -229,7 +229,7 @@ export const Reservations = () => {
                         {r.status === 'Pending' && (
                           <button
                             onClick={() => updateReservationStatus(r.id, 'Confirmed')}
-                            className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded text-[11px]"
+                            className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded text-[11px] active:scale-95"
                           >
                             Approve
                           </button>

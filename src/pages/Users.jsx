@@ -83,18 +83,18 @@ export const Users = () => {
 
       {/* TABLE */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-600">
+        <div className="overflow-x-auto custom-scrollbar">
+          <table className="w-full min-w-[700px] text-left text-xs text-slate-600">
             <thead className="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200">
               <tr>
-                <th className="py-3.5 px-4">User ID</th>
-                <th className="py-3.5 px-4">Full Name</th>
-                <th className="py-3.5 px-4">Email Address</th>
-                <th className="py-3.5 px-4">User Type</th>
-                <th className="py-3.5 px-4">Department / Unit</th>
-                <th className="py-3.5 px-4">Assigned Permit</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4">Last Activity</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">User ID</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Full Name</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Email Address</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">User Type</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Department / Unit</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Assigned Permit</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Status</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Last Activity</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-medium">
@@ -107,20 +107,20 @@ export const Users = () => {
               ) : (
                 filteredUsers.map((u) => (
                   <tr key={u.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{u.id}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{u.name}</td>
-                    <td className="py-3.5 px-4 text-slate-600">{u.email}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{u.id}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{u.name}</td>
+                    <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">{u.email}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-100">
                         {u.userType}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-700">{u.department}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-800">{u.permit}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap">{u.department}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-800 whitespace-nowrap">{u.permit}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <StatusBadge status={u.status} />
                     </td>
-                    <td className="py-3.5 px-4 text-slate-500">{u.lastActivity}</td>
+                    <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">{u.lastActivity}</td>
                   </tr>
                 ))
               )}

@@ -21,7 +21,6 @@ export const KpiCards = () => {
     overallOccupancyRate,
     activePermitsCount,
     todayReservationsCount,
-    activeViolationsCount,
     activeVisitorsCount
   } = useParking();
 
@@ -77,14 +76,6 @@ export const KpiCards = () => {
       color: 'bg-teal-500/10 text-teal-600 border-teal-200'
     },
     {
-      id: 'active-violations',
-      label: 'Active Violations',
-      value: activeViolationsCount.toLocaleString(),
-      subtext: 'Pending resolution or review',
-      icon: AlertTriangle,
-      color: 'bg-rose-500/10 text-rose-600 border-rose-200'
-    },
-    {
       id: 'visitor-passes',
       label: 'Visitor Passes Today',
       value: activeVisitorsCount.toLocaleString(),
@@ -95,28 +86,28 @@ export const KpiCards = () => {
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       {kpis.map(kpi => {
         const Icon = kpi.icon;
         return (
           <div
             key={kpi.id}
-            className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+            className="bg-white p-3.5 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-xs transition-all duration-200 flex flex-col justify-between"
           >
-            <div className="flex items-start justify-between">
-              <span className="text-xs font-semibold text-slate-500">{kpi.label}</span>
-              <div className={`p-2.5 rounded-xl border ${kpi.color}`}>
-                <Icon className="w-5 h-5" />
+            <div className="flex items-start justify-between gap-1">
+              <span className="text-[11px] sm:text-xs font-semibold text-slate-500 line-clamp-2">{kpi.label}</span>
+              <div className={`p-1.5 sm:p-2.5 rounded-xl border shrink-0 ${kpi.color}`}>
+                <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </div>
 
-            <div className="mt-3">
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            <div className="mt-2 sm:mt-3">
+              <div className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                 {kpi.value}
               </div>
-              <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
-                {kpi.trend === 'down' && <TrendingDown className="w-3.5 h-3.5 text-emerald-600 shrink-0" />}
-                {kpi.trend === 'up' && <TrendingUp className="w-3.5 h-3.5 text-blue-600 shrink-0" />}
+              <div className="mt-1 flex items-center gap-1 text-[10px] sm:text-xs text-slate-500">
+                {kpi.trend === 'down' && <TrendingDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />}
+                {kpi.trend === 'up' && <TrendingUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-blue-600 shrink-0" />}
                 <span className="truncate">{kpi.subtext}</span>
               </div>
             </div>

@@ -66,27 +66,44 @@ export const ParkingProvider = ({ children }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
+  // Permission Guard Helper
+  const checkAdminPermission = (actionDesc = 'approve or revoke actions') => {
+    const role = currentUser?.role || currentUser?.userType || '';
+    const isAdmin = role === 'Parking Administrator' || role === 'Admin' || role === 'Administrator';
+    if (!isAdmin) {
+      addToast(
+        'Action Restricted (Read-Only Mode)',
+        `Your demo role (${role || 'Guest'}) is not authorized to ${actionDesc}. Please sign in as Parking Administrator (Alex Morgan) to perform administrative actions.`,
+        'warning'
+      );
+      return false;
+    }
+    return true;
+  };
+
   // Auth Handlers
-  const login = (email, password) => {
+  const login = (email, password, demoRole = null) => {
     const existing = users.find(u => u.email.toLowerCase() === email.toLowerCase());
     let userObj;
     if (existing) {
       userObj = { ...existing };
+      if (demoRole) userObj.role = demoRole;
+      else if (!userObj.role) userObj.role = userObj.userType || 'Student';
     } else {
       const nameParts = email.split('@')[0].split('.');
       const formattedName = nameParts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
       userObj = {
         id: `USR-${Math.floor(Math.random() * 900) + 100}`,
-        name: formattedName || 'Alex Morgan',
+        name: formattedName || 'Demo User',
         email: email,
-        role: 'Parking Administrator',
-        department: 'Campus Security & Transportation',
+        role: demoRole || (email.includes('admin') || email.includes('morgan') ? 'Parking Administrator' : 'Auditor (Read-Only)'),
+        department: demoRole?.includes('Student') ? 'Student Body' : demoRole?.includes('Auditor') ? 'External Compliance Audit' : 'Campus Security & Transportation',
         status: 'Active'
       };
     }
     setCurrentUser(userObj);
     localStorage.setItem('nvu_cpms_current_user', JSON.stringify(userObj));
-    addToast('Authentication Successful', `Welcome back, ${userObj.name}!`, 'success');
+    addToast('Authentication Successful', `Welcome back, ${userObj.name} (${userObj.role})!`, 'success');
     return true;
   };
 
@@ -346,6 +363,7 @@ export const ParkingProvider = ({ children }) => {
   };
 
   const toggleFacilityStatus = (id) => {
+    if (!checkAdminPermission('modify facility operational status')) return;
     setFacilities(prev => prev.map(f => {
       if (f.id === id) {
         const nextStatus = f.status === 'Operational' ? 'Maintenance' : 'Operational';
@@ -357,26 +375,31 @@ export const ParkingProvider = ({ children }) => {
   };
 
   const updatePermitStatus = (id, status) => {
+    if (!checkAdminPermission(`update permit status to ${status}`)) return;
     setPermits(prev => prev.map(p => p.id === id ? { ...p, status } : p));
     addToast('Permit Status Updated', `Permit #${id} updated to ${status}.`, 'info');
   };
 
   const updateReservationStatus = (id, status) => {
+    if (!checkAdminPermission(`change reservation status to ${status}`)) return;
     setReservations(prev => prev.map(r => r.id === id ? { ...r, status } : r));
     addToast('Reservation Updated', `Reservation #${id} status changed to ${status}.`, 'info');
   };
 
   const updateViolationStatus = (id, status) => {
+    if (!checkAdminPermission(`modify violation record to ${status}`)) return;
     setViolations(prev => prev.map(v => v.id === id ? { ...v, status } : v));
     addToast('Violation Record Updated', `Violation #${id} status marked as ${status}.`, 'info');
   };
 
   const updateVisitorStatus = (id, status) => {
+    if (!checkAdminPermission(`check in/out or update visitor pass status to ${status}`)) return;
     setVisitors(prev => prev.map(v => v.id === id ? { ...v, status } : v));
     addToast('Visitor Pass Updated', `Visitor pass #${id} marked as ${status}.`, 'info');
   };
 
   const updateServiceStatus = (id, status) => {
+    if (!checkAdminPermission(`grant or revoke service access clearance (${status})`)) return;
     setServiceAccess(prev => prev.map(s => s.id === id ? { ...s, status } : s));
     addToast('Service Clearance Updated', `Clearance #${id} set to ${status}.`, 'info');
   };

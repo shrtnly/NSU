@@ -17,28 +17,28 @@ export const RecentActivity = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between">
+    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5 flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
-            <Clock className="w-5 h-5 text-blue-600" />
-            <h3 className="text-sm font-bold text-slate-900">Recent Activity Timeline</h3>
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600" />
+            <h3 className="text-xs sm:text-sm font-bold text-slate-900">Recent Activity Timeline</h3>
           </div>
-          <span className="text-[11px] font-semibold text-slate-400">Real-time Stream</span>
+          <span className="text-[10px] sm:text-[11px] font-semibold text-slate-400">Live Stream</span>
         </div>
 
-        <div className="mt-4 relative pl-4 space-y-4 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+        <div className="mt-4 relative pl-4 space-y-3.5 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
           {activities.slice(0, 6).map((act) => (
             <div key={act.id} className="relative flex items-start gap-3 text-xs">
               <div className="absolute -left-4 top-0.5 w-4 h-4 rounded-full bg-white border-2 border-slate-300 flex items-center justify-center">
                 {getIcon(act.type)}
               </div>
               <div className="min-w-0 flex-1">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-900">{act.title}</span>
-                  <span className="text-[10px] text-slate-400 font-medium shrink-0 ml-2">{act.time}</span>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="font-bold text-slate-900 truncate">{act.title}</span>
+                  <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium shrink-0 ml-1">{act.time}</span>
                 </div>
-                <p className="text-slate-600 mt-0.5 leading-relaxed">{act.detail}</p>
+                <p className="text-slate-600 mt-0.5 leading-relaxed text-[11px] sm:text-xs">{act.detail}</p>
               </div>
             </div>
           ))}

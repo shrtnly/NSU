@@ -14,7 +14,6 @@ export const SearchModal = ({ isOpen, onClose }) => {
     results.users.length +
     results.permits.length +
     results.reservations.length +
-    results.violations.length +
     results.visitors.length +
     results.facilities.length;
 
@@ -33,7 +32,7 @@ export const SearchModal = ({ isOpen, onClose }) => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search employees, students, permits, vehicles, reservations, violations..."
+            placeholder="Search employees, students, permits, vehicles, reservations, visitors..."
             className="w-full pl-3 pr-10 py-2 bg-transparent text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none"
             autoFocus
           />
@@ -134,30 +133,6 @@ export const SearchModal = ({ isOpen, onClose }) => {
                       <p className="text-xs text-slate-400">{r.facility} ({r.spotCode}) • {r.startTime}</p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-slate-400" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Violations */}
-          {results.violations.length > 0 && (
-            <div>
-              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5 text-rose-600" /> Violations ({results.violations.length})
-              </h4>
-              <div className="space-y-1.5">
-                {results.violations.slice(0, 4).map((v) => (
-                  <div
-                    key={v.id}
-                    onClick={() => handleNavigate('/violations')}
-                    className="flex items-center justify-between p-2.5 rounded-lg hover:bg-slate-50 border border-slate-100 cursor-pointer transition-colors"
-                  >
-                    <div>
-                      <span className="text-xs font-bold text-rose-700">{v.id} - {v.violationType}</span>
-                      <p className="text-xs text-slate-500">Plate: {v.vehicleNumber} • {v.location}</p>
-                    </div>
-                    <span className="text-xs font-bold text-slate-800">{v.fineAmount}</span>
                   </div>
                 ))}
               </div>

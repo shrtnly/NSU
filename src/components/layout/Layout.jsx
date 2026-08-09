@@ -6,7 +6,6 @@ import { ToastContainer } from '../common/ToastContainer';
 import { SearchModal } from '../common/SearchModal';
 import { IssuePermitModal } from '../modals/IssuePermitModal';
 import { MakeReservationModal } from '../modals/MakeReservationModal';
-import { RecordViolationModal } from '../modals/RecordViolationModal';
 import { RegisterVisitorModal } from '../modals/RegisterVisitorModal';
 import { GrantServiceAccessModal } from '../modals/GrantServiceAccessModal';
 import { AddFacilityModal } from '../modals/AddFacilityModal';
@@ -44,7 +43,6 @@ export const Layout = ({ children }) => {
       
       <IssuePermitModal isOpen={activeModal === 'permit'} onClose={closeModal} />
       <MakeReservationModal isOpen={activeModal === 'reservation'} onClose={closeModal} />
-      <RecordViolationModal isOpen={activeModal === 'violation'} onClose={closeModal} />
       <RegisterVisitorModal isOpen={activeModal === 'visitor'} onClose={closeModal} />
       <GrantServiceAccessModal isOpen={activeModal === 'service'} onClose={closeModal} />
       <AddFacilityModal isOpen={activeModal === 'facility'} onClose={closeModal} />

@@ -8,24 +8,24 @@ export const AvailabilitySummary = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 sm:p-6">
+    <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
         <div>
-          <div className="flex items-center gap-2">
-            <h3 className="text-base font-bold text-slate-900 tracking-tight">Real-Time Parking Availability</h3>
-            <span className="bg-blue-50 text-blue-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-blue-200">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">Real-Time Parking Availability</h3>
+            <span className="bg-blue-50 text-blue-700 text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-blue-200">
               Live Feed
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Key operational question: <strong>Where is parking available on campus right now?</strong>
+          <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
+            Live occupancy and free space monitor across campus parking zones.
           </p>
         </div>
         <button
           onClick={() => navigate('/availability')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline shrink-0"
         >
-          <span>View Detailed Availability & Interactive Map</span>
+          <span>View Interactive Map</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
@@ -52,15 +52,15 @@ export const AvailabilitySummary = () => {
           return (
             <div
               key={facility.id}
-              className="p-4 rounded-xl border border-slate-200/70 bg-slate-50/40 hover:bg-white hover:border-slate-300 hover:shadow-sm transition-all flex flex-col justify-between"
+              className="p-4 rounded-xl border border-slate-200/70 bg-slate-50/40 hover:bg-white hover:border-slate-300 hover:shadow-xs transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-start justify-between">
+                <div className="flex items-start justify-between gap-2">
                   <div>
                     <h4 className="text-sm font-bold text-slate-900">{facility.name}</h4>
                     <span className="text-xs text-slate-500 font-medium">{facility.code} • {facility.type} Zone</span>
                   </div>
-                  <span className={`px-2 py-0.5 text-[11px] font-bold rounded-md border ${badgeBg}`}>
+                  <span className={`px-2 py-0.5 text-[11px] font-bold rounded-md border shrink-0 ${badgeBg}`}>
                     {occupancyRate}%
                   </span>
                 </div>
@@ -68,9 +68,9 @@ export const AvailabilitySummary = () => {
                 {/* Progress bar */}
                 <div className="mt-3.5 space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="text-slate-600">Occupied: {facility.occupied} / {facility.capacity}</span>
+                    <span className="text-slate-600">{facility.occupied} / {facility.capacity} occupied</span>
                     <span className={numericRate > 85 ? 'text-rose-600 font-bold' : 'text-emerald-700 font-bold'}>
-                      {facility.available} available
+                      {facility.available} free
                     </span>
                   </div>
                   <div className="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
@@ -83,25 +83,28 @@ export const AvailabilitySummary = () => {
               </div>
 
               {/* Action row */}
-              <div className="mt-4 pt-3 border-t border-slate-200/60 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1">
+              <div className="mt-4 pt-3 border-t border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 bg-white border border-slate-200/80 px-2 py-1 rounded-lg">
                   <button
                     onClick={() => simulateEntry(facility.id)}
-                    title="Simulate vehicle entry"
-                    className="p-1.5 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg text-xs font-medium transition-colors"
+                    title="Simulate vehicle entry (+1)"
+                    className="flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800 transition-colors"
                   >
                     <LogIn className="w-3.5 h-3.5" />
+                    <span>+1</span>
                   </button>
+                  <span className="text-slate-300">|</span>
                   <button
                     onClick={() => simulateExit(facility.id)}
-                    title="Simulate vehicle exit"
-                    className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg text-xs font-medium transition-colors"
+                    title="Simulate vehicle exit (-1)"
+                    className="flex items-center gap-1 text-[11px] font-bold text-rose-700 hover:text-rose-800 transition-colors"
                   >
                     <LogOut className="w-3.5 h-3.5" />
+                    <span>-1</span>
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => navigate('/availability')}
                     className="px-2.5 py-1 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-lg text-xs font-semibold transition-colors"

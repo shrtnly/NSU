@@ -44,44 +44,44 @@ export const Permits = () => {
       </div>
 
       {/* KPI CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Active Permits</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{activeCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Active Permits</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{activeCount}</div>
           </div>
-          <div className="p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100">
-            <ShieldCheck className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100 shrink-0">
+            <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Expired Permits</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{expiredCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Expired Permits</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{expiredCount}</div>
           </div>
-          <div className="p-3 bg-rose-50 text-rose-600 rounded-xl border border-rose-100">
-            <ShieldAlert className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-rose-50 text-rose-600 rounded-xl border border-rose-100 shrink-0">
+            <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Pending Applications</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{pendingCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Pending Applications</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{pendingCount}</div>
           </div>
-          <div className="p-3 bg-amber-50 text-amber-600 rounded-xl border border-amber-100">
-            <Clock className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-amber-50 text-amber-600 rounded-xl border border-amber-100 shrink-0">
+            <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+        <div className="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
           <div>
-            <span className="text-xs font-semibold text-slate-500">Suspended / Held</span>
-            <div className="text-2xl font-extrabold text-slate-900 mt-1">{suspendedCount}</div>
+            <span className="text-[11px] sm:text-xs font-semibold text-slate-500">Suspended / Held</span>
+            <div className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5 sm:mt-1">{suspendedCount}</div>
           </div>
-          <div className="p-3 bg-slate-100 text-slate-600 rounded-xl border border-slate-200">
-            <Power className="w-5 h-5" />
+          <div className="p-2 sm:p-3 bg-slate-100 text-slate-600 rounded-xl border border-slate-200 shrink-0">
+            <Power className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
         </div>
       </div>
@@ -127,20 +127,20 @@ export const Permits = () => {
 
       {/* TABLE */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-600">
+        <div className="overflow-x-auto custom-scrollbar">
+          <table className="w-full min-w-[800px] text-left text-xs text-slate-600">
             <thead className="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200">
               <tr>
-                <th className="py-3.5 px-4">Permit ID</th>
-                <th className="py-3.5 px-4">Applicant</th>
-                <th className="py-3.5 px-4">User Type</th>
-                <th className="py-3.5 px-4">Vehicle Number</th>
-                <th className="py-3.5 px-4">Vehicle Details</th>
-                <th className="py-3.5 px-4">Assigned Zone</th>
-                <th className="py-3.5 px-4">Issue Date</th>
-                <th className="py-3.5 px-4">Expiry Date</th>
-                <th className="py-3.5 px-4">Status</th>
-                <th className="py-3.5 px-4 text-right">Actions</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Permit ID</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Applicant</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">User Type</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Vehicle Number</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Vehicle Details</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Assigned Zone</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Issue Date</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Expiry Date</th>
+                <th className="py-3.5 px-4 whitespace-nowrap">Status</th>
+                <th className="py-3.5 px-4 text-right whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 font-medium">
@@ -153,40 +153,40 @@ export const Permits = () => {
               ) : (
                 filteredPermits.map((p) => (
                   <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{p.id}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{p.id}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="font-bold text-slate-900">{p.applicant}</div>
                       <div className="text-[10px] text-slate-400 font-normal">{p.email}</div>
                     </td>
-                    <td className="py-3.5 px-4 text-slate-700">{p.userType}</td>
-                    <td className="py-3.5 px-4 font-bold text-slate-900">{p.vehicleNumber}</td>
-                    <td className="py-3.5 px-4 text-slate-600">{p.vehicleModel || p.vehicleType}</td>
-                    <td className="py-3.5 px-4 text-slate-800 font-medium">{p.zone}</td>
-                    <td className="py-3.5 px-4 text-slate-500">{p.issueDate}</td>
-                    <td className="py-3.5 px-4 text-slate-500">{p.expiryDate}</td>
-                    <td className="py-3.5 px-4">
+                    <td className="py-3.5 px-4 text-slate-700 whitespace-nowrap">{p.userType}</td>
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap">{p.vehicleNumber}</td>
+                    <td className="py-3.5 px-4 text-slate-600 whitespace-nowrap">{p.vehicleModel || p.vehicleType}</td>
+                    <td className="py-3.5 px-4 text-slate-800 font-medium whitespace-nowrap">{p.zone}</td>
+                    <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">{p.issueDate}</td>
+                    <td className="py-3.5 px-4 text-slate-500 whitespace-nowrap">{p.expiryDate}</td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <StatusBadge status={p.status} />
                     </td>
-                    <td className="py-3.5 px-4 text-right">
+                    <td className="py-3.5 px-4 text-right whitespace-nowrap">
                       <div className="flex items-center justify-end gap-1.5">
                         {p.status === 'Active' ? (
                           <button
                             onClick={() => updatePermitStatus(p.id, 'Suspended')}
-                            className="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold rounded text-[11px]"
+                            className="px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold rounded text-[11px] active:scale-95"
                           >
                             Suspend
                           </button>
                         ) : p.status === 'Suspended' || p.status === 'Pending' ? (
                           <button
                             onClick={() => updatePermitStatus(p.id, 'Active')}
-                            className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded text-[11px]"
+                            className="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded text-[11px] active:scale-95"
                           >
                             Approve
                           </button>
                         ) : (
                           <button
                             onClick={() => updatePermitStatus(p.id, 'Active')}
-                            className="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded text-[11px] flex items-center gap-1"
+                            className="px-2 py-1 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded text-[11px] flex items-center gap-1 active:scale-95"
                           >
                             <RefreshCw className="w-3 h-3" /> Renew
                           </button>
