@@ -1,13 +1,23 @@
 import React, { useState } from 'react';
 import { useParking } from '../../context/ParkingContext';
-import { Search, Bell, HelpCircle, User, Plus, Menu, X, Check, ShieldAlert, CheckCircle2, ChevronDown } from 'lucide-react';
+import { Search, Bell, User, Plus, Menu, X, Check, ShieldAlert, CheckCircle2, ChevronDown, Globe, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export const Header = ({ mobileOpen, setMobileOpen }) => {
-  const { unreadNotificationsCount, notifications, markNotificationRead, markAllNotificationsRead, openModal, setIsSearchOpen } = useParking();
+  const { unreadNotificationsCount, notifications, markNotificationRead, markAllNotificationsRead, openModal, setIsSearchOpen, currentUser, logout } = useParking();
   const [notifDropdownOpen, setNotifDropdownOpen] = useState(false);
   const [quickActionOpen, setQuickActionOpen] = useState(false);
   const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  const getInitials = (name) => {
+    if (!name) return 'AM';
+    return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  };
 
   return (
     <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
@@ -166,24 +176,37 @@ export const Header = ({ mobileOpen, setMobileOpen }) => {
           )}
         </div>
 
-        {/* HELP BUTTON */}
+        {/* PUBLIC LANDING PAGE LINK */}
         <button
-          onClick={() => openModal('about')}
-          className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors"
-          title="About the CPMS Prototype"
+          onClick={() => navigate('/')}
+          className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors flex items-center gap-1.5 text-xs font-semibold"
+          title="Go to Public Landing Page"
         >
-          <HelpCircle className="w-5 h-5" />
+          <Globe className="w-4 h-4 text-blue-600" />
+          <span className="hidden xl:inline">Public Site</span>
         </button>
 
-        {/* USER PROFILE AVATAR */}
-        <div
-          onClick={() => navigate('/settings')}
-          className="flex items-center gap-2 pl-2 border-l border-slate-200 cursor-pointer"
-        >
-          <div className="w-8 h-8 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shadow-xs">
-            AM
+        {/* USER PROFILE AVATAR & LOGOUT */}
+        <div className="flex items-center gap-2 pl-2 border-l border-slate-200">
+          <div
+            onClick={() => navigate('/settings')}
+            className="flex items-center gap-2 cursor-pointer"
+          >
+            <div className="w-8 h-8 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+              {getInitials(currentUser?.name)}
+            </div>
+            <span className="hidden lg:inline-block text-xs font-bold text-slate-800">
+              {currentUser?.name || 'Alex Morgan'}
+            </span>
           </div>
-          <span className="hidden lg:inline-block text-xs font-bold text-slate-800">Alex Morgan</span>
+
+          <button
+            onClick={handleLogout}
+            className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
+            title="Sign Out"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </header>

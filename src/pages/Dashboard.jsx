@@ -4,12 +4,9 @@ import { AvailabilitySummary } from '../components/dashboard/AvailabilitySummary
 import { MiniCampusMap } from '../components/dashboard/MiniCampusMap';
 import { QuickActions } from '../components/dashboard/QuickActions';
 import { RecentActivity } from '../components/dashboard/RecentActivity';
-import { Calendar, ShieldCheck, Sparkles } from 'lucide-react';
-import { useParking } from '../context/ParkingContext';
+import { Calendar, ShieldCheck } from 'lucide-react';
 
 export const Dashboard = () => {
-  const { openModal } = useParking();
-
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* PAGE HEADER */}
@@ -32,13 +29,6 @@ export const Dashboard = () => {
             <Calendar className="w-4 h-4 text-blue-400" />
             <span>August 9, 2026</span>
           </div>
-          <button
-            onClick={() => openModal('about')}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-sm transition-colors"
-          >
-            <Sparkles className="w-4 h-4 text-amber-300" />
-            <span>About RFP Prototype</span>
-          </button>
         </div>
       </div>
 

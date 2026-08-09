@@ -55,11 +55,66 @@ export const ParkingProvider = ({ children }) => {
     return saved ? JSON.parse(saved) : initialNotifications;
   });
 
+  const [currentUser, setCurrentUser] = useState(() => {
+    const saved = localStorage.getItem('nvu_cpms_current_user');
+    return saved ? JSON.parse(saved) : null;
+  });
+
   const [activities, setActivities] = useState(initialActivities);
   const [toasts, setToasts] = useState([]);
-  const [activeModal, setActiveModal] = useState(null); // 'permit', 'reservation', 'violation', 'visitor', 'service', 'facility', 'user', 'about', 'scenario'
+  const [activeModal, setActiveModal] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  // Auth Handlers
+  const login = (email, password) => {
+    const existing = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    let userObj;
+    if (existing) {
+      userObj = { ...existing };
+    } else {
+      const nameParts = email.split('@')[0].split('.');
+      const formattedName = nameParts.map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+      userObj = {
+        id: `USR-${Math.floor(Math.random() * 900) + 100}`,
+        name: formattedName || 'Alex Morgan',
+        email: email,
+        role: 'Parking Administrator',
+        department: 'Campus Security & Transportation',
+        status: 'Active'
+      };
+    }
+    setCurrentUser(userObj);
+    localStorage.setItem('nvu_cpms_current_user', JSON.stringify(userObj));
+    addToast('Authentication Successful', `Welcome back, ${userObj.name}!`, 'success');
+    return true;
+  };
+
+  const signup = (name, email, role = 'Student', password) => {
+    const roleTitle = role === 'Student' ? 'Student' : role === 'Faculty' ? 'Faculty Member' : role === 'Admin' ? 'Parking Administrator' : 'Staff Member';
+    const newUserObj = {
+      id: `USR-${String(users.length + 1).padStart(3, '0')}`,
+      name,
+      email,
+      role: roleTitle,
+      department: role === 'Faculty' ? 'Academic Affairs' : role === 'Admin' ? 'Campus Security & Transportation' : 'Student Body',
+      status: 'Active',
+      permit: `PRM-2026-${Math.floor(100 + Math.random() * 800)}`,
+      lastActivity: 'Just now'
+    };
+
+    setUsers(prev => [newUserObj, ...prev]);
+    setCurrentUser(newUserObj);
+    localStorage.setItem('nvu_cpms_current_user', JSON.stringify(newUserObj));
+    addToast('Account Created', `Welcome to NVU CPMS, ${name}!`, 'success');
+    return true;
+  };
+
+  const logout = () => {
+    setCurrentUser(null);
+    localStorage.removeItem('nvu_cpms_current_user');
+    addToast('Signed Out', 'You have been safely signed out of NVU CPMS.', 'info');
+  };
 
   // Sync state to LocalStorage
   useEffect(() => {
@@ -356,6 +411,7 @@ export const ParkingProvider = ({ children }) => {
 
   return (
     <ParkingContext.Provider value={{
+      currentUser, login, signup, logout,
       facilities, setFacilities,
       permits, setPermits,
       reservations, setReservations,

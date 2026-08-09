@@ -4,8 +4,6 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { ToastContainer } from '../common/ToastContainer';
 import { SearchModal } from '../common/SearchModal';
-import { AboutModal } from '../common/AboutModal';
-import { DemoScenarioWidget } from '../common/DemoScenarioWidget';
 import { IssuePermitModal } from '../modals/IssuePermitModal';
 import { MakeReservationModal } from '../modals/MakeReservationModal';
 import { RecordViolationModal } from '../modals/RecordViolationModal';
@@ -40,11 +38,9 @@ export const Layout = ({ children }) => {
 
       {/* GLOBAL TOAST & UTILITIES */}
       <ToastContainer />
-      <DemoScenarioWidget />
 
       {/* MODALS */}
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-      <AboutModal isOpen={activeModal === 'about'} onClose={closeModal} />
       
       <IssuePermitModal isOpen={activeModal === 'permit'} onClose={closeModal} />
       <MakeReservationModal isOpen={activeModal === 'reservation'} onClose={closeModal} />

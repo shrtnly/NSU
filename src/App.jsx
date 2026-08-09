@@ -2,8 +2,11 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ParkingProvider } from './context/ParkingContext';
 import { Layout } from './components/layout/Layout';
+import { ProtectedRoute } from './components/common/ProtectedRoute';
 
 // Pages
+import { LandingPage } from './pages/LandingPage';
+import { Login } from './pages/Login';
 import { Dashboard } from './pages/Dashboard';
 import { Facilities } from './pages/Facilities';
 import { Availability } from './pages/Availability';
@@ -21,24 +24,39 @@ export default function App() {
   return (
     <BrowserRouter>
       <ParkingProvider>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/facilities" element={<Facilities />} />
-            <Route path="/availability" element={<Availability />} />
-            <Route path="/permits" element={<Permits />} />
-            <Route path="/reservations" element={<Reservations />} />
-            <Route path="/violations" element={<Violations />} />
-            <Route path="/visitors" element={<Visitors />} />
-            <Route path="/service-access" element={<ServiceAccess />} />
-            <Route path="/users" element={<Users />} />
-            <Route path="/reports" element={<Reports />} />
-            <Route path="/notifications" element={<Notifications />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
-          </Routes>
-        </Layout>
+        <Routes>
+          {/* Public Landing Page */}
+          <Route path="/" element={<LandingPage />} />
+
+          {/* Authentication Page (Login / Sign Up) */}
+          <Route path="/login" element={<Login />} />
+
+          {/* Protected Dashboard Routes */}
+          <Route
+            path="/*"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <Routes>
+                    <Route path="dashboard" element={<Dashboard />} />
+                    <Route path="facilities" element={<Facilities />} />
+                    <Route path="availability" element={<Availability />} />
+                    <Route path="permits" element={<Permits />} />
+                    <Route path="reservations" element={<Reservations />} />
+                    <Route path="violations" element={<Violations />} />
+                    <Route path="visitors" element={<Visitors />} />
+                    <Route path="service-access" element={<ServiceAccess />} />
+                    <Route path="users" element={<Users />} />
+                    <Route path="reports" element={<Reports />} />
+                    <Route path="notifications" element={<Notifications />} />
+                    <Route path="settings" element={<Settings />} />
+                    <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                  </Routes>
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
       </ParkingProvider>
     </BrowserRouter>
   );

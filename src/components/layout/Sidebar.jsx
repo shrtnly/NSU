@@ -20,7 +20,12 @@ import {
 } from 'lucide-react';
 
 export const Sidebar = ({ mobileOpen, setMobileOpen }) => {
-  const { unreadNotificationsCount, activeViolationsCount, todayReservationsCount, openModal } = useParking();
+  const { unreadNotificationsCount, activeViolationsCount, todayReservationsCount, currentUser } = useParking();
+
+  const getInitials = (name) => {
+    if (!name) return 'AM';
+    return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+  };
 
   const navItems = [
     { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -99,8 +104,7 @@ export const Sidebar = ({ mobileOpen, setMobileOpen }) => {
         {/* IMPLEMENTATION PHASE BADGE & USER PROFILE */}
         <div className="p-3.5 border-t border-slate-800/80 bg-slate-950/60 space-y-3">
           <div
-            onClick={() => openModal('about')}
-            className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/50 hover:bg-slate-800 cursor-pointer transition-colors"
+            className="p-3 rounded-xl bg-slate-800/60 border border-slate-700/50"
           >
             <div className="flex items-center justify-between text-[10px] uppercase font-bold text-blue-400 tracking-wider">
               <span>Implementation Phase 1</span>
@@ -109,19 +113,16 @@ export const Sidebar = ({ mobileOpen, setMobileOpen }) => {
             <p className="text-[11px] font-semibold text-slate-200 mt-1 leading-tight">
               Digital Parking Operations & Availability Management
             </p>
-            <div className="mt-2 text-[10px] text-amber-300/90 font-medium inline-block bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800/50">
-              Prototype / Academic Demo
-            </div>
           </div>
 
           {/* USER PROFILE */}
           <div className="flex items-center gap-3 pt-1">
-            <div className="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-500/30 flex items-center justify-center font-bold text-xs">
-              AM
+            <div className="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-500/30 flex items-center justify-center font-bold text-xs shrink-0">
+              {getInitials(currentUser?.name)}
             </div>
             <div className="min-w-0 flex-1">
-              <h4 className="text-xs font-bold text-white truncate">Alex Morgan</h4>
-              <p className="text-[10px] text-slate-400 truncate">Parking Administrator</p>
+              <h4 className="text-xs font-bold text-white truncate">{currentUser?.name || 'Alex Morgan'}</h4>
+              <p className="text-[10px] text-slate-400 truncate">{currentUser?.role || 'Parking Administrator'}</p>
             </div>
           </div>
         </div>
